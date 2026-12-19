@@ -21,7 +21,6 @@ async def spam_ativo(client, chats, msg):
             else:
                 print(f'Channel {chat_id} not found')
 
-
 async def spam_determinado(client, chats, msg, tempo):
     inicio = time.monotonic()
 
@@ -46,6 +45,7 @@ class MyClient(discord.Client):
             "mensagem4",
             "mensagem5"
         ]
+        
         print(f'We have logged in as {self.user}')
 
         chats = [
@@ -55,7 +55,6 @@ class MyClient(discord.Client):
             "CHANNEL_ID_4",
             "CHANNEL_ID_5"
         ]
-
         try:
             opcao = input("\n Deseja manter o spam ativo ou apenas por um tempo determinado? (1 para spam ativo, 2 para spam determinado): ")
             if opcao not in ["1", "2"]:
@@ -86,7 +85,6 @@ class MyClient(discord.Client):
             msvcrt.getch()
             os.system("cls" if os.name == "nt" else "clear")
             exit()
-
 
 client = MyClient()
 client.run(token)
